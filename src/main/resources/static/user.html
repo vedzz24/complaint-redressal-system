@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body onload="show('create')">
+<div class="bg-anim"></div>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="brand">User</div>
+        <div class="side-item active" data-target="create" onclick="show('create')">➕ Create</div>
+        <div class="side-item" data-target="track" onclick="show('track')">🔍 Track</div>
+        <div class="side-item" onclick="location.href='index.html'">⬅ Home</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- CREATE -->
+        <div id="create" class="view">
+            <div class="card">
+                <h3>Create Complaint</h3>
+                <select>
+                    <option>Delivery Issue</option>
+                    <option>Payment Issue</option>
+                    <option>Account Problem</option>
+                    <option>Technical Error</option>
+                </select>
+                <input id="name" placeholder="Your Name">
+                <input id="issue" placeholder="Describe Issue">
+                <button onclick="createComplaint()">Submit</button>
+            </div>
+        </div>
+
+        <!-- TRACK -->
+        <div id="track" class="view hidden">
+            <div class="card">
+                <h3>Track Complaint</h3>
+                <input id="ticketId" placeholder="Ticket ID">
+                <button onclick="getComplaint()">Check</button>
+                <div id="result"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

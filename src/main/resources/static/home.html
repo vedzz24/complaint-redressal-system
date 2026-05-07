@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TrustDesk Home</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        body{
+            margin:0;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            overflow:hidden;
+        }
+
+        .home-box{
+
+            text-align:center;
+
+            padding:50px;
+
+            width:500px;
+
+            border-radius:25px;
+
+            background:rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(15px);
+
+            box-shadow:0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .home-box h1{
+            font-size:48px;
+            margin-bottom:15px;
+        }
+
+        .home-box p{
+            opacity:0.8;
+            margin-bottom:30px;
+        }
+
+        .home-box button{
+
+            padding:15px 30px;
+
+            margin:10px;
+
+            border:none;
+
+            border-radius:12px;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            background:linear-gradient(90deg,#6a5cff,#00d4ff);
+
+            transition:0.3s;
+        }
+
+        .home-box button:hover{
+            transform:translateY(-3px);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="bg-anim"></div>
+
+<div class="home-box">
+
+    <h1>Welcome to TrustDesk</h1>
+
+    <p>Modern Complaint Redressal System</p>
+
+    <button onclick="openDashboard()">Open Dashboard</button>
+
+    <button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+    function openDashboard(){
+
+        let role = localStorage.getItem("role");
+
+        if(role === "admin"){
+
+            window.location.href = "admin.html";
+        }
+
+        else{
+
+            window.location.href = "user.html";
+        }
+    }
+
+    function logout(){
+
+        localStorage.clear();
+
+        window.location.href = "login.html";
+    }
+
+</script>
+
+</body>
+</html>

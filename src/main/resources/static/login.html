@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TrustDesk Login</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+        }
+
+        /* CENTER BOX */
+        .login-box{
+
+            width:380px;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            background:rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(15px);
+
+            box-shadow:0 10px 40px rgba(0,0,0,0.4);
+
+            text-align:center;
+        }
+
+        /* TITLE */
+        .login-box h1{
+            font-size:42px;
+            margin-bottom:10px;
+        }
+
+        .login-box p{
+            opacity:0.8;
+            margin-bottom:25px;
+        }
+
+        /* INPUTS */
+        .login-box input,
+        .login-box select{
+
+            width:100%;
+
+            padding:14px;
+
+            margin:10px 0;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.15);
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        /* BUTTON */
+        .login-box button{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:12px;
+
+            margin-top:15px;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            background:linear-gradient(90deg,#6a5cff,#00d4ff);
+
+            transition:0.3s;
+        }
+
+        .login-box button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="bg-anim"></div>
+
+<div class="login-box">
+
+    <h1>TrustDesk</h1>
+
+    <p>Complaint Redressal System</p>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <select id="role">
+        <option>User</option>
+        <option>Admin</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+
+</div>
+
+<script>
+
+    function login(){
+
+        let user=document.getElementById("username").value;
+
+        let pass=document.getElementById("password").value;
+
+        let role=document.getElementById("role").value;
+
+        if(role==="User" && user==="user" && pass==="1234"){
+
+            localStorage.setItem("role","user");
+
+            window.location.href="home.html";
+        }
+
+        else if(role==="Admin" && user==="admin" && pass==="1234"){
+
+            localStorage.setItem("role","admin");
+
+            window.location.href="home.html";
+        }
+
+        else{
+
+            alert("Invalid Credentials");
+        }
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body onload="show('table'); loadAll();">
+<div class="bg-anim"></div>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="brand">Admin</div>
+        <div class="side-item active" data-target="table" onclick="show('table')">📊 All Complaints</div>
+        <div class="side-item" data-target="update" onclick="show('update')">✏ Update</div>
+        <div class="side-item" onclick="location.href='index.html'">⬅ Home</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TABLE -->
+        <div id="table" class="view">
+            <div class="card">
+                <h3>All Complaints</h3>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Ticket</th><th>Name</th><th>Issue</th><th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- UPDATE -->
+        <div id="update" class="view hidden">
+            <div class="card">
+                <h3>Update Status</h3>
+                <input id="updTicket" placeholder="Ticket ID">
+                <select id="status">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                </select>
+                <button onclick="updateStatus()">Update</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
